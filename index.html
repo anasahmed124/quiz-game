@@ -4,120 +4,142 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quiz Game</title>
-    <link rel="stylesheet" href="style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+    <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <div class="toggle-buttons">
-      <button id="toggle-button">
+    <button id="settings-btn" aria-label="Settings">
+      <span id="settings-icon" class="icon"></span>
+    </button>
+
+    <div id="msg" hidden>
+      <label>
         <img
           id="theme-logo"
           src="image/dark_mode_24dp_8B7CFF_FILL0_wght400_GRAD0_opsz24.svg"
-          alt="Dark mode Logo"
-          class="modeicon"
+          alt=""
+          class="icon"
         />
-      </button>
+        Dark Mode
+        <input type="checkbox" id="toggle-mode-button" />
+      </label>
 
-      <button id="toggle-sound-button">
+      <label>
         <img
           id="sound-logo"
-          src="image/no_sound_24dp_8B7CFF_FILL0_wght400_GRAD0_opsz24.svg"
-          alt="No Sound Logo"
-          class="noSoundIcon"
+          src="image/volume_up_24dp_8B7CFF_FILL0_wght400_GRAD0_opsz24.svg"
+          alt=""
+          class="icon"
         />
-      </button>
+        Sound FX
+        <input type="checkbox" id="toggle-sound-button" checked />
+      </label>
     </div>
 
     <div class="home-container">
       <div>
         <h1 class="title">Trivia Quiz</h1>
-        <label for="timer-container">
+        <h2 id="second-title">Configure your challenge round</h2>
+        <div class="timer-row labels">
+          <label for="timer-container">Timer per Question</label>
+          <p id="standard">Standard Pace</p>
+        </div>
+
+        <div class="timer-placeholder field">
           <img
             src="image/timer_24dp_3524D0_FILL0_wght400_GRAD0_opsz24.svg"
             alt="Timer Logo"
             class="icon"
           />
-          Timer (sec):
-        </label>
-        <select name="timer-container" id="timer-container">
-          <option value="off">Off</option>
-          <option value="10">10 seconds</option>
-          <option value="20" selected>20 seconds</option>
-          <option value="30">30 seconds</option>
-        </select>
 
+          <select name="timer-container" id="timer-container">
+            <option value="off">Off</option>
+            <option value="10">10 seconds</option>
+            <option value="20" selected>20 seconds input (Default)</option>
+            <option value="30">30 seconds</option>
+          </select>
+        </div>
         <div class="inputs">
-          <label for="num-questions">
+          <div class="num-row labels">
+            <label for="num-questions">Total Qestion</label>
+            <p id="range">Range: 1-50</p>
+          </div>
+
+          <div class="numqestions-placeholder field">
             <img
               src="image/quiz_24dp_3524D0_FILL0_wght400_GRAD0_opsz24.svg"
               alt="quiz logo"
               class="icon"
             />
-            Number of questions:
-          </label>
-          <input
-            type="number"
-            id="num-questions"
-            placeholder="Enter number of questions"
-            min="1"
-            max="50"
-            value="10"
-          />
 
-          <label for="mySelect">
+            <input
+              type="number"
+              id="num-questions"
+              placeholder="Enter number of questions"
+              min="1"
+              max="50"
+              value="10"
+            />
+          </div>
+          <label for="mySelect">Choose a category:</label>
+          <div class="category-placeholder field">
             <img
               src="image/category_24dp_3524D0_FILL0_wght400_GRAD0_opsz24.svg"
               alt="category logo"
               class="icon"
             />
-            Choose a category:
-          </label>
 
-          <select id="mySelect">
-            <option value="">Any Category</option>
-          </select>
-
-          <label for="Difficulty">
+            <select id="mySelect">
+              <option value="">Any Category</option>
+            </select>
+          </div>
+          <label for="Difficulty">Select Difficulty:</label>
+          <div class="difficulty-placeholder field">
             <img
               src="image/tune_24dp_3524D0_FILL0_wght400_GRAD0_opsz24.svg"
               alt="Difficulty logo"
               class="icon"
             />
-            Select Difficulty:
-          </label>
 
-          <select name="Difficulty" id="Difficulty">
-            <option value="">Any Difficulty</option>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-
-          <label for="Type-questions">
+            <select name="Difficulty" id="Difficulty">
+              <option value="">Any Difficulty</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <label for="Type-questions">Select Type:</label>
+          <div class="type-placeholder field">
             <img
               src="image/checklist_24dp_3524D0_FILL0_wght400_GRAD0_opsz24.svg"
               alt=""
               class="icon"
             />
-            Select Type:
-          </label>
-          <select name="Type" id="Type-questions">
-            <option value="">Any Type</option>
-            <option value="multiple">Multiple Choices</option>
-            <option value="boolean">True / False</option>
-          </select>
 
+            <select name="Type" id="Type-questions">
+              <option value="">Any Type</option>
+              <option value="multiple">Multiple Choices</option>
+              <option value="boolean">True / False</option>
+            </select>
+          </div>
           <button id="Quick-button">
             <img
               src="image/bolt_24dp_3524D0_FILL0_wght400_GRAD0_opsz24.svg"
               alt="Quick button logo"
               class="icon"
             />
-            Quick Play
+            Quick Play (Random 10)
           </button>
 
           <button id="start-button">
@@ -134,31 +156,37 @@
 
     <div class="questions-container">
       <div class="hidden-container">
-        <p><span id="selected-category"></span></p>
-        <p><span id="selected-difficulty"></span></p>
-
-        <div class="question-counter">
-          <img
-            src="image/quiz_24dp_3524D0_FILL0_wght400_GRAD0_opsz24.svg"
-            alt=""
-            class="icon"
-          />
-          <span class="counter"></span>
+        <div class="selecteds">
+          <p><span id="selected-category"></span></p>
+          <p><span id="selected-difficulty"></span></p>
         </div>
+        <div class="prograss-timer">
+          <div class="progress-all">
+            <div class="progress-row">
+              <span class="counter"></span>
+              <span id="progress-percent">0%</span>
+            </div>
 
-        <div class="time-row">
-          <img
-            src="image/timer_24dp_04AA6D_FILL0_wght400_GRAD0_opsz24.svg"
-            alt=""
-            class="icon"
-          />
-          <p id="time-bar-text">Time Remaining</p>
-          <h3 id="time-counter"></h3>
+            <div id="myProgress">
+              <div id="progress-bar"></div>
+            </div>
+          </div>
+          <div class="timer-wrap">
+            <div class="time-row">
+              <img
+                src="image/schedule_24dp_C0213A_FILL0_wght400_GRAD0_opsz24.svg"
+                alt=""
+                class="icon"
+              />
+              <p id="time-bar-text"></p>
+              <h3 id="time-counter"></h3>
+            </div>
+          </div>
         </div>
-
+        <!--
         <div class="myTimer">
           <span id="timer-bar"></span>
-        </div>
+        </div>-->
       </div>
       <div class="question-block"></div>
       <div class="hidden-container2">
@@ -174,16 +202,6 @@
         <button class="nextBtn" id="next-button" disabled>Next Question</button>
         <hr />
 
-        <div id="myProgress-wrapper">
-          <div class="progress-row">
-            <p id="progress-text">Quiz Progress</p>
-            <span id="progress-percent">0% Complete</span>
-          </div>
-
-          <div id="myProgress">
-            <div id="progress-bar"></div>
-          </div>
-        </div>
         <div class="dialog">
           <img
             src="image/logout_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
@@ -269,12 +287,8 @@
           Play Again
         </button>
         <button id="home-button">
-          <img
-            src="image/home_24dp_FFFFF_FILL0_wght400_GRAD0_opsz24.svg"
-            alt=""
-            class="homeicon"
-          />
-          Back To Home
+          <span class="icon home-icon" aria-hidden="true"></span>
+          Back to Home
         </button>
       </div>
     </div>

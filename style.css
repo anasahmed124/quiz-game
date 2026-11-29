@@ -8,77 +8,156 @@
 
 :root {
   /* Main Colors */
-  --bg-color: #e6e1f4;
+  --bg-color: #faf8ff;
   --container-color: #ffffff;
-  --input-color: #e6e1f4;
+  --input-color: #f5f2fd;
+  --answer-bg: #f5f2fd;
 
   /* Text */
-  --text-color: #000000;
+  --text-color: #1e1b4b;
   --accent-color: #3524d0;
+  --accent-strong: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-shadow: #3730a3;
   --secondary-text: #625b70;
+  --muted-text: #6b6b7b;
 
   /* Borders */
-  --border-color: #d9d6ee;
+  --border-color: #e3defa;
 
   /* Secondary Backgrounds */
-  --soft-bg-color: #f4f1fd;
-  --button-bg-color: #eeecfb;
+  --soft-bg-color: #f5f2fd;
+  --button-bg-color: #f1eefb;
+  --pill-bg: #e6e1f9;
+  --progress-track: #e0dbf7;
+  --letter-bg: #e3defa;
 
   /* Hover */
-  --hover-color: #dbd6e9;
+  --hover-color: #ebe7fa;
 
   /* Success & Error */
-  --success-bg: #c9f7e3;
+  --success-bg: #cdf9e5;
   --success-text: #0b6b4a;
+  --success-border: #8fe9c3;
   --error-bg: #fdeeee;
   --error-text: #b42318;
+  --error-border: #f6caca;
+  --danger: #ea3323;
+
+  /* Category & difficulty pills */
+  --category-bg: #e6e1f9;
+  --category-text: #3524d0;
+  --category-border: transparent;
+  --difficulty-bg: #6ef3b8;
+  --difficulty-text: #0b6b4a;
+
+  /* Timer */
+  --timer-ok: #4caf50;
+  --timer-icon: #b3261e;
+
+  /* Icons */
+  --icon-gray: #4a4655;
+  --settings-icon: #000000;
 
   /* Answer Colors */
   --correct-color: #0b6b4a;
   --wrong-color: #b42318;
+
+  /* Glow effects */
+  --card-glow: none;
+  --medal-inner: #e6e1f9;
+  --medal-ring: #f1eefb;
+  --medal-border: #d9d4f5;
+  --medal-glow: rgba(79, 70, 229, 0.2);
+  --final-glow: rgba(79, 70, 229, 0.08);
 }
 
 .dark-mode {
   /* Main Colors */
-  --bg-color: #151321;
-  --container-color: #211e30;
-  --input-color: #302b45;
+  --bg-color: #0a0f1c;
+  --container-color: #111827;
+  --input-color: #151f32;
+  --answer-bg: #111a2d;
 
   /* Text */
-  --text-color: #f4f1fa;
-  --accent-color: #8b7cff;
-  --secondary-text: #beb6d5;
+  --text-color: #f8fafc;
+  --accent-color: #818cf8;
+  --accent-strong: #5046e5;
+  --accent-hover: #6358f0;
+  --accent-shadow: #3b32b3;
+  --secondary-text: #94a3b8;
+  --muted-text: #64748b;
 
   /* Borders */
-  --border-color: #40395b;
+  --border-color: #1e293b;
 
   /* Secondary Backgrounds */
-  --soft-bg-color: #29253b;
-  --button-bg-color: #302b45;
+  --soft-bg-color: #131c2e;
+  --button-bg-color: #1c2536;
+  --pill-bg: #312e81;
+  --progress-track: #1e293b;
+  --letter-bg: #1e293b;
 
   /* Hover */
-  --hover-color: #40395b;
+  --hover-color: #263247;
 
   /* Success & Error */
-  --success-bg: #193b32;
-  --success-text: #83e0b5;
-  --error-bg: #442727;
-  --error-text: #ffaaa3;
+  --success-bg: #0f332e;
+  --success-text: #34d399;
+  --success-border: #166a52;
+  --error-bg: #3a2030;
+  --error-text: #f87171;
+  --error-border: #6b2d3a;
+
+  /* Category & difficulty pills */
+  --category-bg: #0f2f2a;
+  --category-text: #34d399;
+  --category-border: #14604f;
+  --difficulty-bg: #1e293b;
+  --difficulty-text: #e2e8f0;
+
+  /* Timer */
+  --timer-icon: #60a5fa;
+  --timer-ok: #34d399;
+
+  /* Icons */
+  --icon-gray: #94a3b8;
+  --settings-icon: #94a3b8;
 
   /* Answer Colors */
-  --correct-color: #83e0b5;
-  --wrong-color: #ffaaa3;
+  --correct-color: #10b981;
+  --wrong-color: #ef4444;
+
+  /* Glow effects */
+  --card-glow: 0 0 140px rgba(255, 255, 255, 0.12);
+  --medal-inner: #312e81;
+  --medal-ring: #1b1d4d;
+  --medal-border: #3b3a9e;
+  --medal-glow: rgba(99, 102, 241, 0.45);
+  --final-glow: rgba(99, 102, 241, 0.18);
 }
 
-/* ==================== Body & General Elements ==================== */
+/* ==================== Base ==================== */
 
 body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  padding: 40px;
+  position: relative;
   width: 90%;
   max-width: 1000px;
   margin: 0 auto;
+  padding: 40px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family:
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
 }
 
 [hidden] {
@@ -86,9 +165,15 @@ body {
 }
 
 select:focus,
-toggle-button:focus,
-input[type="number"]:focus {
+input[type="number"]:focus,
+#msg input[type="checkbox"]:focus-visible {
   outline-color: var(--accent-color);
+}
+
+hr {
+  border: none;
+  border-top: 2px solid var(--border-color);
+  margin: 5px 0;
 }
 
 /* ==================== Containers ==================== */
@@ -101,55 +186,36 @@ input[type="number"]:focus {
   border-radius: 10px;
 }
 
+/* White glow behind the questions card (dark mode only) */
+.questions-container {
+  box-shadow: var(--card-glow);
+}
+
 .container-final {
   text-align: center;
+  background-image: radial-gradient(
+    ellipse 60% 30% at 50% 0%,
+    var(--final-glow),
+    transparent
+  );
 }
 
 /* ==================== Titles & Text ==================== */
 
 .title {
+  margin: 0 0 5px;
   color: var(--text-color);
   text-align: center;
   font-size: 35px;
-  font-weight: 900;
-  margin: 0 0 30px;
+  font-weight: 800;
 }
 
-.question-text {
-  margin-top: 10px;
-  padding: 15px;
-  border: 1px solid var(--border-color);
-  border-radius: 15px;
-  background: var(--bg-color);
-  font-weight: bold;
-}
-
-#selected-category,
-#selected-difficulty {
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  background: var(--bg-color);
-}
-
-#selected-category {
-  color: var(--accent-color);
-}
-
-#selected-difficulty {
+#second-title {
+  margin-bottom: 10px;
   color: var(--text-color);
-}
-
-#time-bar-text,
-#time-counter {
-  margin: 0;
-  white-space: nowrap;
-}
-
-#timer-counter {
-  font-size: 50px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 /* ==================== Labels & Icons ==================== */
@@ -164,6 +230,34 @@ button {
   cursor: pointer;
 }
 
+.labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.labels label,
+.labels p {
+  margin: 0;
+  line-height: 1.2;
+}
+
+#standard,
+#range {
+  margin: 0;
+  font-size: 14px;
+}
+
+#standard {
+  color: var(--accent-color);
+}
+
+#range {
+  color: var(--secondary-text);
+}
+
 .icon {
   width: 22px;
   height: 22px;
@@ -173,28 +267,6 @@ button {
   width: 27px;
   height: 27px;
 }
-.toggle-buttons {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-#toggle-button,
-#toggle-sound-button {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-}
-#theme-logo,
-#sound-logo {
-  width: 37px;
-  height: 37px;
-}
-
-#theme-logo {
-  width: 28px;
-  height: 28px;
-}
 
 /* ==================== Inputs ==================== */
 
@@ -202,46 +274,277 @@ select,
 input[type="number"] {
   width: 100%;
   padding: 10px;
-  font-size: 16px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background-color: var(--input-color);
   color: var(--text-color);
+  font-size: 16px;
   cursor: pointer;
 }
 
-/* ==================== Timer ==================== */
-
-.myTimer {
-  background: #e0e0e0;
-  border-radius: 999px;
-  width: 100%;
-  overflow: hidden;
-  height: 12px;
+/* Fields with an icon inside */
+.field {
+  position: relative;
 }
 
-#timer-bar {
-  display: block;
+.field .icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.field select,
+.field input[type="number"] {
+  width: 100%;
+  padding-left: 45px;
+}
+
+/* ==================== Settings Button & Menu ==================== */
+
+#settings-btn {
+  position: absolute;
+  top: 50px;
+  right: 60px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--button-bg-color);
+}
+
+#settings-btn:hover {
+  background-color: var(--hover-color);
+}
+
+/* The icon takes its color from --settings-icon (mask technique) */
+#settings-icon {
+  background-color: var(--settings-icon);
+  -webkit-mask: url("image/settings_24dp_4A4655_FILL0_wght400_GRAD0_opsz24.svg")
+    center / contain no-repeat;
+  mask: url("image/settings_24dp_4A4655_FILL0_wght400_GRAD0_opsz24.svg")
+    center / contain no-repeat;
+}
+
+#msg {
+  position: absolute;
+  top: 100px;
+  right: 60px;
+  z-index: 10;
+  min-width: 210px;
+  padding: 6px;
+  background: var(--container-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+#msg label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+#msg label:hover {
+  background: var(--hover-color);
+}
+
+/* Toggle switch */
+#msg input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--progress-track);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#msg input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+
+#msg input[type="checkbox"]:checked {
+  background: var(--accent-color);
+}
+
+#msg input[type="checkbox"]:checked::before {
+  transform: translateX(20px);
+}
+
+/* ==================== Home Page Buttons ==================== */
+
+#Quick-button,
+#start-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
   height: 100%;
-  background: #4caf50;
-  transition:
-    width 1s linear,
-    background-color 0.5s;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#Quick-button {
+  border: 1px solid var(--border-color);
+  background-color: var(--button-bg-color);
+  color: var(--accent-color);
+}
+
+#Quick-button:hover {
+  background-color: var(--hover-color);
+}
+
+#start-button {
+  border: none;
+  background-color: var(--accent-strong);
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 3px 0 var(--accent-shadow);
+}
+
+#start-button:hover {
+  background-color: var(--accent-hover);
+}
+
+/* ==================== Questions: Header ==================== */
+
+#selected-category,
+#selected-difficulty {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+#selected-category {
+  background: var(--category-bg);
+  color: var(--category-text);
+  border: 1px solid var(--category-border);
+}
+
+#selected-difficulty {
+  background: var(--difficulty-bg);
+  color: var(--difficulty-text);
+}
+
+/* Progress + timer card */
+.prograss-timer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--soft-bg-color);
+  border-radius: 12px;
+}
+
+.progress-all {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.progress-all .counter,
+#progress-percent {
+  margin: 0;
+  font-size: 12px;
+}
+
+#progress-percent {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+#myProgress {
+  width: 100%;
+  background-color: var(--progress-track);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 10px;
+  background-color: var(--accent-strong);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Timer chip */
+.timer-wrap {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-color);
 }
 
 .time-row {
-  width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--container-color);
+  border-radius: 999px;
+}
+
+#time-bar-text:empty {
+  display: none;
 }
 
 #time-counter {
-  margin-left: auto;
-  color: #4caf50;
+  margin: 0;
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 700;
 }
 
-/* ==================== Questions ==================== */
+/* ==================== Questions: Question & Answers ==================== */
+
+.question-text {
+  margin-top: 10px;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  background: var(--soft-bg-color);
+  font-weight: bold;
+}
 
 .question-block ul {
   counter-reset: answer;
@@ -249,26 +552,19 @@ input[type="number"] {
   padding: 0;
 }
 
-.question-counter,
-.time-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ==================== Answer Buttons ==================== */
-
 .answerButton {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
-  text-align: left;
+  min-height: 48px;
+  padding: 10px;
   border: none;
   border-radius: 10px;
+  background-color: var(--answer-bg);
+  color: var(--text-color);
+  text-align: left;
   cursor: pointer;
-  padding: 10px;
-  min-height: 48px;
   box-shadow: 0 3px 0 var(--border-color);
 }
 
@@ -277,31 +573,39 @@ input[type="number"] {
   color: var(--text-color);
 }
 
+.answerButton .radio {
+  font-size: 24px;
+  color: var(--secondary-text);
+}
+
+/* Letter circle (A, B, C, D) */
 .answerButton::before {
   counter-increment: answer;
   content: counter(answer, upper-alpha);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 28px;
   height: 28px;
   min-width: 28px;
   min-height: 28px;
   border-radius: 50%;
-  background-color: #ece9fb;
-  font-weight: 700;
+  background-color: var(--letter-bg);
+  color: var(--icon-gray);
   font-size: 14px;
-  flex-shrink: 0;
+  font-weight: 700;
 }
 
-/* Correct & Wrong Answers */
-
+/* Correct & wrong answers */
 .answerButton.correct {
+  background-color: var(--success-bg);
   border: 2px solid var(--correct-color);
   box-shadow: 0 3px 0 var(--correct-color);
 }
 
 .answerButton.wrong {
+  background-color: var(--error-bg);
   border: 2px solid var(--wrong-color);
   box-shadow: 0 3px 0 var(--wrong-color);
 }
@@ -326,17 +630,17 @@ input[type="number"] {
   color: white;
 }
 
-/* ==================== Feedback ==================== */
+/* ==================== Questions: Feedback ==================== */
 
 .feedback-box {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  margin-top: 16px;
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--button-bg-color);
-  margin-top: 16px;
 }
 
 .feedback-main {
@@ -360,61 +664,22 @@ input[type="number"] {
   color: var(--error-text);
 }
 
-/* ==================== Progress Bar ==================== */
-
-#myProgress {
-  width: 100%;
-  background-color: #ddd;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-#progress-bar {
-  width: 0%;
-  height: 10px;
-  background-color: #3524d0;
-  text-align: center;
-  line-height: 30px;
-  color: white;
-  transition: width 0.3s ease;
-  border-radius: 999px;
-}
-
-#progress-text {
-  margin-top: 5px;
-  margin-bottom: 8px;
-  display: flex;
-}
-
-.progress-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-hr {
-  border: none;
-  border-top: 2px solid var(--border-color);
-  margin: 5px 0;
-}
-
-/* ==================== Buttons ==================== */
+/* ==================== Questions: Buttons ==================== */
 
 #next-button {
   display: flex;
   width: 100%;
-  font-size: 16px;
+  margin-bottom: 12px;
   padding: 15px;
   border: none;
   border-radius: 8px;
-  margin-bottom: 12px;
-  background-color: #3524d0;
+  background-color: var(--accent-strong);
   color: white;
+  font-size: 16px;
 }
 
 #next-button:hover {
-  background-color: #4935ff;
+  background-color: var(--accent-hover);
 }
 
 .nextBtn {
@@ -430,46 +695,12 @@ hr {
   font-size: 16px;
 }
 
-#Quick-button,
-#start-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 8px;
-}
-
-#Quick-button {
-  border: 1px solid var(--border-color);
-  color: #3524d0;
-  background-color: #e6e1f4;
-}
-
-#Quick-button:hover {
-  background-color: #dbd6e9;
-}
-
-#start-button {
-  border: none;
-  background-color: var(--accent-color);
-  color: white;
-  font-weight: bold;
-  box-shadow: 0 3px 0 #5b48fe;
-}
-
-#start-button:hover {
-  background-color: #4935ff;
-}
-
 /* ==================== Final Page ==================== */
 
 .Medal {
   display: flex;
   justify-content: center;
+  margin: 14px 0 10px;
 }
 
 .Medalicon {
@@ -477,7 +708,11 @@ hr {
   height: 64px;
   padding: 14px;
   border-radius: 999px;
-  background-color: #e6e1f4;
+  background-color: var(--medal-inner);
+  box-shadow:
+    0 0 0 10px var(--medal-ring),
+    0 0 0 11px var(--medal-border),
+    0 0 40px 12px var(--medal-glow);
 }
 
 .final-title {
@@ -504,9 +739,9 @@ hr {
 }
 
 #final-score-value {
+  color: var(--accent-color);
   font-size: 40px;
   font-weight: bold;
-  color: var(--accent-color);
 }
 
 .Badge-Check {
@@ -516,11 +751,12 @@ hr {
   margin-top: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background-color: #c9f7e3;
-  color: #0b6b4a;
+  background-color: var(--success-bg);
+  color: var(--success-text);
   font-weight: bold;
 }
 
+/* Correct / wrong rows */
 #correct-section,
 #wrong-section {
   display: flex;
@@ -533,28 +769,30 @@ hr {
 }
 
 #correct-section {
-  background-color: #c9f7e3;
-  border: 1px solid #8fe9c3;
-  color: #0b6b4a;
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 #wrong-section {
-  background-color: #fdeeee;
-  border: 1px solid #f6caca;
-  color: #b42318;
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
 }
 
 #correct-section p,
 #wrong-section p {
   margin: 0;
+  white-space: nowrap;
 }
 
-#correct-anwers-count,
-#wrong-answers-count {
-  margin-left: auto !important;
+#correct-section #correct-answers-count,
+#wrong-section #wrong-answers-count {
+  margin-left: auto;
   color: var(--text-color);
 }
 
+/* Personal best */
 #best-score {
   display: flex;
   justify-content: space-between;
@@ -572,8 +810,8 @@ hr {
 }
 
 #personal-best-klam {
-  color: var(--secondary-text);
   margin: 0;
+  color: var(--secondary-text);
 }
 
 .trind {
@@ -592,6 +830,7 @@ hr {
   margin: 0;
 }
 
+/* Final buttons */
 #final-buttons-section {
   margin-top: 20px;
 }
@@ -601,16 +840,16 @@ hr {
   justify-content: center;
   width: 100%;
   padding: 12px;
+  border-radius: 8px;
   font-size: 16px;
   font-weight: bold;
-  border-radius: 8px;
 }
 
 #play-again-button {
   border: none;
-  background-color: #3524d0;
+  background-color: var(--accent-strong);
   color: white;
-  box-shadow: 0 3px 0 #1a1080;
+  box-shadow: 0 3px 0 var(--accent-shadow);
 }
 
 #home-button {
@@ -620,34 +859,50 @@ hr {
   box-shadow: 0 3px 0 var(--border-color);
 }
 
-/* ==================== Dialog ==================== */
+/* Home icon takes the button's text color (mask technique) */
+.home-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: url("image/home_24dp_4A4655_FILL0_wght400_GRAD0_opsz24.svg")
+    center / contain no-repeat;
+  mask: url("image/home_24dp_4A4655_FILL0_wght400_GRAD0_opsz24.svg") center /
+    contain no-repeat;
+}
+
+/* ==================== Quit Dialog ==================== */
 
 .dialog {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
-  width: fit-content;
+  width: 100%;
   margin-top: 10px;
 }
 
 #open-button {
   margin: 0;
   padding: 10px 20px;
-  border: 1px solid #ea3323;
+  border: 1px solid var(--danger);
   border-radius: 8px;
-  background-color: white;
-  color: #ea3323;
+  background-color: var(--container-color);
+  color: var(--danger);
   font-weight: bold;
 }
 
 #open-button:hover {
-  background-color: #fdeaea;
+  background-color: var(--error-bg);
 }
 
 #my-dialog {
   padding: 20px;
   border: none;
   border-radius: 10px;
+  background-color: var(--container-color);
+  color: var(--text-color);
   text-align: center;
 }
 
@@ -665,30 +920,41 @@ hr {
 }
 
 #yes-button {
-  background-color: #ea3323;
+  background-color: var(--danger);
   color: white;
 }
 
 #no-button {
-  background-color: #e6e1f4;
-}
-
-/* ==================== Dark Mode Adjustments ==================== */
-
-.dark-mode .answerButton {
-  background-color: var(--soft-bg-color);
+  background-color: var(--button-bg-color);
   color: var(--text-color);
 }
 
-.dark-mode .answerButton:not(.correct):not(.wrong) {
-  box-shadow: 0 3px 0 var(--border-color);
+/*.myTimer {
+  background: var(--progress-track);
+  border-radius: 999px;
+  width: 100%;
+  overflow: hidden;
+  height: 12px;
 }
 
-.dark-mode .answerButton:not(.correct):not(.wrong)::before {
-  background-color: var(--input-color);
-  color: var(--text-color);
+#timer-bar {
+  display: block;
+  height: 100%;
+  background: var(--timer-ok);
+  transition:
+    width 1s linear,
+    background-color 0.5s;
 }
 
-.dark-mode #myProgress {
-  background-color: var(--input-color);
+
+.time-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+
+#time-counter {
+  margin-left: auto;
+  color: var(--timer-ok);
+}*/
